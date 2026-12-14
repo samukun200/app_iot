@@ -153,6 +153,7 @@ class SupervisorActivity : AppCompatActivity() {
             // 2. Parsear JSON desencriptado
             val jsonObject = JSONObject(decryptedJson)
             val isMachineOn = jsonObject.optBoolean("status", false)
+            val hasMotion = jsonObject.optBoolean("motion", false)
             val rpmValue = jsonObject.optInt("rpm", 0)
 
             // 3. Actualizar Interfaz de Usuario en el Hilo Principal (runOnUiThread)
@@ -160,9 +161,10 @@ class SupervisorActivity : AppCompatActivity() {
                 try {
                     binding.tvEncryptedData.text = encryptedData
 
-                    // Actualizar Estado de la Máquina
-                    if (isMachineOn) {
-                        binding.tvMachineStatus.text = "MAQUINARIA: ENCENDIDA"
+                    // Actualizar Estado de la Máquina / Movimiento
+                    if (isMachineOn || hasMotion) {
+                        val statusText = if (hasMotion) "MAQUINARIA: MOVIMIENTO DETECTADO" else "MAQUINARIA: ENCENDIDA"
+                        binding.tvMachineStatus.text = statusText
                         binding.tvMachineStatus.setBackgroundColor(Color.parseColor("#E8F5E9"))
                         binding.tvMachineStatus.setTextColor(Color.parseColor("#2E7D32"))
                     } else {
